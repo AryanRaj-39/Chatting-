@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qteddy - Account</title>
+    <style>
+        :root {
+            --google-blue: #1a73e8;
+            --google-gray: #dadce0;
+            --text-dark: #202124;
+        }
+
+        * { box-sizing: border-box; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #fff;
+        }
+
+        .card {
+            width: 450px;
+            padding: 48px 40px 36px;
+            border: 1px solid var(--google-gray);
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        /* Removed Top Google Logo - Kept Brand Name */
+        .brand-name { 
+            font-size: 32px; 
+            color: var(--google-blue); 
+            margin: 0 0 10px; 
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        h2 { font-size: 24px; font-weight: 400; margin-bottom: 8px; color: var(--text-dark); }
+        .subtitle { font-size: 16px; margin-bottom: 30px; color: #5f6368; }
+
+        .input-wrapper { margin-bottom: 15px; }
+        input {
+            width: 100%;
+            padding: 13px 15px;
+            font-size: 16px;
+            border: 1px solid var(--google-gray);
+            border-radius: 4px;
+            outline: none;
+        }
+        input:focus { border: 2px solid var(--google-blue); }
+
+        /* Google Sign-in Button (Kept the small logo here for authenticity) */
+        .google-btn {
+            width: 100%;
+            display: flex;
+            border-radius:4px;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: white;
+            border: 1px solid var(--google-gray);
+            padding: 11px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: background 0.2s, box-shadow 0.2s;
+            color: #3c4043;
+        }
+        .google-btn:hover { 
+            background-color: #f8f9fa; 
+            box-shadow: 0 1px 2px 0 rgba(60,64,67,0.30), 0 1px 3px 1px rgba(60,64,67,0.15);
+        }
+
+        .divider { 
+            display: flex; 
+            align-items: center; 
+            text-align: center; 
+            margin: 25px 0; 
+            color: #70757a;
+            font-size: 14px;
+        }
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #dadce0;
+        }
+        .divider:not(:empty)::before { margin-right: .5em; }
+        .divider:not(:empty)::after { margin-left: .5em; }
+
+        .footer { display: flex; justify-content: space-between; align-items: center; margin-top: 35px; }
+        .link-btn { background: none; border: none; color: var(--google-blue); font-weight: 600; cursor: pointer; font-size: 14px; }
+        .action-btn { background-color: var(--google-blue); color: white; border: none; padding: 10px 24px; border-radius: 4px; font-weight: 600; cursor: pointer; }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="logo-container">
+        <p class="brand-name">Qteddy</p>
+    </div>
+
+    <div id="login-view">
+        <h2>Sign in</h2>
+        <p class="subtitle">Use your Qteddy Account</p>
+        
+        <button class="google-btn" id="google-login-btn">
+            <svg width="18" height="18" viewBox="0 0 18 18"><path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z" fill="#4285F4"/><path d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z" fill="#34A853"/><path d="M3.964 10.712c-.18-.54-.282-1.117-.282-1.712s.102-1.173.282-1.712V4.956H.957a9.006 9.006 0 0 0 0 8.088l3.007-2.332z" fill="#FBBC05"/><path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.956l3.007 2.332c.708-2.127 2.692-3.712 5.036-3.712z" fill="#EA4335"/></svg>
+            Sign in with Google
+        </button>
+
+        <div class="divider">or</div>
+
+        <div class="input-wrapper"><input type="email" id="login-email" placeholder="Email"></div>
+        <div class="input-wrapper"><input type="password" id="login-pass" placeholder="Password"></div>
+
+        <div class="footer">
+            <button class="link-btn" onclick="toggleView()">Create account</button>
+            <button class="action-btn" id="login-btn">Next</button>
+        </div>
+    </div>
+
+    <div id="signup-view" class="hidden">
+        <h2>Create Account</h2>
+        <p class="subtitle">Enter your name to get started</p>
+        
+        <div class="input-wrapper"><input type="text" id="signup-name" placeholder="Your Full Name"></div>
+        <div class="input-wrapper"><input type="email" id="signup-email" placeholder="Email"></div>
+        <div class="input-wrapper"><input type="password" id="signup-pass" placeholder="Password"></div>
+
+        <div class="footer">
+            <button class="link-btn" onclick="toggleView()">Sign in instead</button>
+            <button class="action-btn" id="signup-btn">Register</button>
+        </div>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { 
+        getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, 
+        updateProfile, GoogleAuthProvider, signInWithPopup 
+    } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyAZFr1EwNQt5EEpzu1pFqkRWob85jeEVDQ",
+        authDomain: "homework-web-9ee2b.firebaseapp.com",
+        databaseURL: "https://homework-web-9ee2b-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "homework-web-9ee2b",
+        storageBucket: "homework-web-9ee2b.firebasestorage.app",
+        messagingSenderId: "395196161306",
+        appId: "1:395196161306:web:91a5a740ca356437f0a0a3"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+
+    window.toggleView = () => {
+        document.getElementById('login-view').classList.toggle('hidden');
+        document.getElementById('signup-view').classList.toggle('hidden');
+    }
+
+    document.getElementById('google-login-btn').onclick = async () => {
+        try {
+            await signInWithPopup(auth, provider);
+            window.location.href = "app.html";
+        } catch (e) { alert(e.message); }
+    };
+
+    document.getElementById('signup-btn').onclick = async () => {
+        const name = document.getElementById('signup-name').value;
+        const email = document.getElementById('signup-email').value;
+        const pass = document.getElementById('signup-pass').value;
+        if(!name || !email || !pass) return alert("Fill all fields");
+        try {
+            const res = await createUserWithEmailAndPassword(auth, email, pass);
+            await updateProfile(res.user, { displayName: name });
+            window.location.href = "app.html";
+        } catch (e) { alert(e.message); }
+    };
+
+    document.getElementById('login-btn').onclick = async () => {
+        const email = document.getElementById('login-email').value;
+        const pass = document.getElementById('login-pass').value;
+        try {
+            await signInWithEmailAndPassword(auth, email, pass);
+            window.location.href = "app.html";
+        } catch (e) { alert("Login failed: " + e.message); }
+    };
+</script>
+</body>
+</html>
